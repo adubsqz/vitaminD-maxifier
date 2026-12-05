@@ -10,7 +10,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { GOOGLE_CLIENT_ID, NURSE_EMAIL, getAccessToken, importFromGmail } from "@/lib/gmail"
-import { demoEmail, parseEmailText, parseIcs, type Shift } from "@/lib/nursegrid"
+import { importFileText } from "@/lib/files"
+import { demoEmail, parseEmailText, type Shift } from "@/lib/nursegrid"
 
 interface Props {
   shifts: Shift[]
@@ -58,7 +59,7 @@ export function ImportPanel({ shifts, planStart, onImport, onClear }: Props) {
 
   const onFile = async (file: File) => {
     const text = await file.text()
-    finish(text.includes("BEGIN:VCALENDAR") ? parseIcs(text) : parseEmailText(text), file.name)
+    finish(importFileText(file.name, text).shifts, file.name)
   }
 
   const work = shifts.filter((s) => !s.off)
@@ -118,7 +119,7 @@ export function ImportPanel({ shifts, planStart, onImport, onClear }: Props) {
 
           <TabsContent value="file" className="space-y-3 pt-2">
             <p className="text-sm text-muted-foreground">
-              Upload NurseGrid's calendar export (<code>.ics</code>) or a saved email (<code>.eml</code>, <code>.txt</code>).
+              Upload NurseGrid's calendar export (<code>.ics</code>) or a saved email (<code>.eml</code>). Tip: you can also drag the file anywhere onto this page.
             </p>
             <input
               ref={fileRef}
