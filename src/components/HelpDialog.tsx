@@ -21,7 +21,7 @@ export function HelpDialog({ open, onOpenChange }: { open: boolean; onOpenChange
         </DialogHeader>
         <video
           className="w-full rounded-lg border bg-black"
-          src={`${import.meta.env.BASE_URL}walkthrough.webm`}
+          src={`${import.meta.env.BASE_URL}walkthrough.webm#t=4`}
           controls
           playsInline
           preload="metadata"

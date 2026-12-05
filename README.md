@@ -13,6 +13,14 @@ A small single-page app that plans a night nurse's shifts (3 nights a week by de
   - Imported shifts and "Requested Off" days are locked in.
   - The morning after a night counts as a sleep day, not a day off, unless you turn that setting on.
   - It can aim for one longest possible break or several long breaks.
+- **AI assistant.** The "Ask the assistant" button opens a chat where she can type things like "I need Dec 24–25 off" or "never schedule Tuesdays". The assistant changes the rules and locks the right days. She brings her own free AI:
+  - **Google Gemini:** a free key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey). The default model is `gemini-3.8-flash`.
+  - **Groq or OpenRouter:** any OpenAI-compatible service with a free tier.
+  - **Ollama:** runs locally and is fully private. Start it with `OLLAMA_ORIGINS="https://<user>.github.io" ollama serve` so the hosted page can reach it.
+
+  The key is saved only in her browser. It is sent only to the service she picks. Every change the AI asks for is validated before it touches the plan.
+- **Drag-and-drop import.** She can drop a NurseGrid `.ics` file or a saved email (`.eml`, including `.ics` attachments) anywhere on the page, or use the paperclip in the chat. Files are read on her device with no AI needed. The AI is only a fallback for emails the built-in parser can't read.
+- **Built-in help.** "How it works" opens a captioned walkthrough video and written steps. It also opens automatically on her first visit.
 - **Output.** A calendar view where you can tap a day to lock or unlock it. You also get the stats, a "Copy request" message to send to the scheduler, and an `.ics` download of the planned nights.
 
 Everything is saved in `localStorage`. There is no backend.
@@ -26,6 +34,14 @@ npm test         # optimizer + parser tests
 npm run build
 ```
 
+## Publishing on GitHub Pages
+
+`.github/workflows/pages.yml` tests, builds, and deploys on every push to `main`. The Vite `base` is relative, so it works at `https://<user>.github.io/<repo>/` with no changes. To set it up:
+
+1. Push this repo to GitHub.
+2. Go to **Settings → Pages → Build and deployment** and set the source to **GitHub Actions**.
+3. Push or re-run the workflow. Then send her the Pages URL.
+
 ## Enabling the Gmail connector
 
 NurseGrid has no public API, so the app reads its notification emails instead. To turn this on:
@@ -33,7 +49,7 @@ NurseGrid has no public API, so the app reads its notification emails instead. T
 1. In Google Cloud Console, enable the **Gmail API**. Then create an **OAuth client ID** of type *Web application*.
 2. Add `http://localhost:4317` (and your deployed URL) under **Authorized JavaScript origins**.
 3. On the OAuth consent screen, add the scope `gmail.readonly`. While the app is in *Testing*, add `caylaholling@gmail.com` as a test user.
-4. Create `.env.local`:
+4. For local runs, create `.env.local`. For GitHub Pages, add it as an Actions **variable** named `VITE_GOOGLE_CLIENT_ID` instead. A client ID is not a secret.
 
    ```
    VITE_GOOGLE_CLIENT_ID=1234567890-abc.apps.googleusercontent.com

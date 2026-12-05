@@ -416,7 +416,7 @@ function Results({ plan, importedInWindow, settings }: { plan: PlanResult; impor
             {top.map((s) => (
               <li key={s.start} className="flex items-center justify-between rounded-md bg-emerald-50 px-3 py-1.5 text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100">
                 <span>{range(s)}</span>
-                <span className="font-semibold">{s.length} days off</span>
+                <span className="font-semibold">{s.length} day{s.length === 1 ? "" : "s"} off</span>
               </li>
             ))}
           </ul>
