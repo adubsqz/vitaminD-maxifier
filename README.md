@@ -36,11 +36,32 @@ npm run build
 
 ## Publishing on GitHub Pages
 
-`.github/workflows/pages.yml` tests, builds, and deploys on every push to `main`. The Vite `base` is relative, so it works at `https://<user>.github.io/<repo>/` with no changes. To set it up:
+`.github/workflows/pages.yml` tests, builds, and deploys on every push to `main`. The Vite `base` is relative, so it works at `https://<user>.github.io/<repo>/`.
 
-1. Push this repo to GitHub.
-2. Go to **Settings → Pages → Build and deployment** and set the source to **GitHub Actions**.
-3. Push or re-run the workflow. Then send her the Pages URL.
+From your local clone (keeps Origin as `origin`, adds GitHub as `github`):
+
+```bash
+cd ~/vitaminD-maxifier
+git pull
+
+# Once: sign in to GitHub CLI if needed
+gh auth login
+
+# Create a public GitHub repo and push
+gh repo create vitaminD-maxifier --public --description "Night Shift Stretch Planner for Cayla" --source=. --remote=github --push
+
+# Point Pages at GitHub Actions (also doable in Settings → Pages)
+gh api -X POST "repos/$(gh api user -q .login)/vitaminD-maxifier/pages" -f build_type=workflow
+
+# Watch the deploy
+gh run watch --repo "$(gh api user -q .login)/vitaminD-maxifier"
+```
+
+When it finishes, the site is at:
+
+`https://<your-github-username>.github.io/vitaminD-maxifier/`
+
+Later updates: `git push github main` (and `git push` / `gp` for Origin).
 
 ## Enabling the Gmail connector
 
